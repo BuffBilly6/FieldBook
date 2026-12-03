@@ -1,21 +1,57 @@
 import React, { useState } from "react";
 import { Tractor, Check } from "lucide-react";
 import { supabase } from "../lib/supabase";
+import PrivacyPolicy from "./PrivacyPolicy";
 
-/* Landing / sign-in — a futuristic animated entry screen. */
-export default function AuthScreen() {
-  const [mode, setMode] = useState("signin");
+const WELCOME = {
+  signin: "Welcome back.",
+  signup: "Set up your account.",
+  forgot: "Reset your password.",
+  reset: "Choose a new password.",
+};
+const BUTTON = {
+  signin: "Sign in",
+  signup: "Create account",
+  forgot: "Send reset link",
+  reset: "Save new password",
+};
+
+/* Landing / sign-in — a futuristic animated entry screen.
+   Modes: "signin", "signup", "forgot" (request a reset email),
+   and "reset" (set a new password after opening the email link). */
+export default function AuthScreen({ initialMode = "signin", onPasswordUpdated }) {
+  const [mode, setMode] = useState(initialMode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
+  const [showPrivacy, setShowPrivacy] = useState(false);
+
+  function go(next) {
+    setMode(next); setError(null); setNotice(null); setPassword(""); setConfirm("");
+  }
 
   async function submit(e) {
     e.preventDefault();
     setBusy(true); setError(null); setNotice(null);
     try {
-      if (mode === "signup") {
+      if (mode === "forgot") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin,
+        });
+        if (error) throw error;
+        // Same message whether or not the account exists, so the form
+        // can't be used to check which emails are registered.
+        setNotice("If an account exists for that email, a reset link is on its way. Check your inbox and spam folder.");
+      } else if (mode === "reset") {
+        if (password !== confirm) throw new Error("Passwords don't match.");
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) throw error;
+        setNotice("Password updated. Taking you in…");
+        setTimeout(() => onPasswordUpdated && onPasswordUpdated(), 1200);
+      } else if (mode === "signup") {
         const { data, error } = await supabase.auth.signUp({ email, password });
         if (error) throw error;
         if (!data.session) setNotice("Account created. Check your email for a confirmation link, then sign in.");
@@ -51,6 +87,11 @@ export default function AuthScreen() {
     btn: { display: "flex", alignItems: "center", justifyContent: "center", gap: 8, width: "100%", background: "linear-gradient(90deg,#16a34a,#22d3ee)", color: "#04121f", padding: "14px", borderRadius: 12, fontSize: 15, fontWeight: 700, marginTop: 8, boxShadow: "0 10px 30px rgba(34,211,238,.35)" },
     switch: { textAlign: "center", marginTop: 16, fontSize: 13, color: "#9fb2c8" },
     link: { color: "#7dd3fc", fontWeight: 700, padding: 4 },
+    forgotRow: { display: "flex", justifyContent: "flex-end", marginTop: -6, marginBottom: 4 },
+    smallLink: { color: "#7dd3fc", fontSize: 12.5, fontWeight: 600, padding: 4 },
+    beta: { fontSize: 9, fontWeight: 700, letterSpacing: 1, color: "#86efac", border: "1.5px solid #86efac", borderRadius: 6, padding: "1px 5px", marginLeft: 4, verticalAlign: "middle" },
+    legal: { textAlign: "center", marginTop: 14, fontSize: 11.5, color: "#7e93aa" },
+    hint: { fontSize: 12.5, color: "#9fb2c8", lineHeight: 1.5, margin: "-4px 0 10px" },
   };
 
   return (
@@ -63,39 +104,77 @@ export default function AuthScreen() {
         <div style={A.logoRow}>
           <div style={A.logo}><Tractor size={20} strokeWidth={2.4} /></div>
           <div>
-            <div style={A.brand}>FIELDBOOK</div>
+            <div style={A.brand}>FIELDBOOK <span style={A.beta}>BETA</span></div>
             <div style={A.tag}>FARM &amp; BUILD COMMAND CENTER</div>
           </div>
         </div>
-        <p style={A.welcome}>{mode === "signin" ? "Welcome back." : "Set up your account."}</p>
+        <p style={A.welcome}>{WELCOME[mode]}</p>
 
         {error && <div style={A.err}>{error}</div>}
         {notice && <div style={A.ok}>{notice}</div>}
 
-        <label style={A.field}>
-          <span style={A.lbl}>Email</span>
-          <input style={A.input} type="email" required autoComplete="email"
-            value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
-        </label>
-        <label style={A.field}>
-          <span style={A.lbl}>Password</span>
-          <input style={A.input} type="password" required minLength={6}
-            autoComplete={mode === "signup" ? "new-password" : "current-password"}
-            value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
-        </label>
+        {mode !== "reset" && (
+          <label style={A.field}>
+            <span style={A.lbl}>Email</span>
+            <input style={A.input} type="email" required autoComplete="email"
+              value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />
+          </label>
+        )}
+
+        {mode === "forgot" && (
+          <p style={A.hint}>
+            Your username is the email you signed up with. Enter it and we'll send a link to set a new password.
+            If you don't remember which email you used, search your inboxes for a Fieldbook confirmation email.
+          </p>
+        )}
+
+        {mode !== "forgot" && (
+          <label style={A.field}>
+            <span style={A.lbl}>{mode === "reset" ? "New password" : "Password"}</span>
+            <input style={A.input} type="password" required minLength={6}
+              autoComplete={mode === "signin" ? "current-password" : "new-password"}
+              value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+          </label>
+        )}
+
+        {mode === "reset" && (
+          <label style={A.field}>
+            <span style={A.lbl}>Confirm new password</span>
+            <input style={A.input} type="password" required minLength={6} autoComplete="new-password"
+              value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" />
+          </label>
+        )}
+
+        {mode === "signin" && (
+          <div style={A.forgotRow}>
+            <button type="button" style={A.smallLink} onClick={() => go("forgot")}>
+              Forgot username or password?
+            </button>
+          </div>
+        )}
 
         <button type="submit" disabled={busy} style={{ ...A.btn, opacity: busy ? 0.6 : 1 }}>
-          <Check size={18} /> {busy ? "Working…" : mode === "signin" ? "Sign in" : "Create account"}
+          <Check size={18} /> {busy ? "Working…" : BUTTON[mode]}
         </button>
 
-        <div style={A.switch}>
-          {mode === "signin" ? "First time here?" : "Already have an account?"}{" "}
-          <button type="button" style={A.link}
-            onClick={() => { setMode(mode === "signin" ? "signup" : "signin"); setError(null); setNotice(null); }}>
-            {mode === "signin" ? "Create account" : "Sign in"}
-          </button>
+        {mode === "signin" && (
+          <div style={A.switch}>
+            First time here?{" "}
+            <button type="button" style={A.link} onClick={() => go("signup")}>Create account</button>
+          </div>
+        )}
+        {(mode === "signup" || mode === "forgot") && (
+          <div style={A.switch}>
+            {mode === "signup" ? "Already have an account?" : "Remembered it?"}{" "}
+            <button type="button" style={A.link} onClick={() => go("signin")}>Sign in</button>
+          </div>
+        )}
+        <div style={A.legal}>
+          By using Fieldbook you agree to our{" "}
+          <button type="button" style={{ ...A.smallLink, fontSize: 11.5, padding: 0 }} onClick={() => setShowPrivacy(true)}>Privacy Policy</button>
         </div>
       </form>
+      {showPrivacy && <PrivacyPolicy onClose={() => setShowPrivacy(false)} />}
     </div>
   );
 }
