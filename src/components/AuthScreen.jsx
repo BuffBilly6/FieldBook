@@ -131,17 +131,17 @@ export default function AuthScreen({ initialMode = "signin", onPasswordUpdated }
         {mode !== "forgot" && (
           <label style={A.field}>
             <span style={A.lbl}>{mode === "reset" ? "New password" : "Password"}</span>
-            <input style={A.input} type="password" required minLength={6}
+            <input style={A.input} type="password" required minLength={8}
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
-              value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" />
+              value={password} onChange={(e) => setPassword(e.target.value)} placeholder="8+ characters" />
           </label>
         )}
 
         {mode === "reset" && (
           <label style={A.field}>
             <span style={A.lbl}>Confirm new password</span>
-            <input style={A.input} type="password" required minLength={6} autoComplete="new-password"
-              value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="••••••••" />
+            <input style={A.input} type="password" required minLength={8} autoComplete="new-password"
+              value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder="8+ characters" />
           </label>
         )}
 
