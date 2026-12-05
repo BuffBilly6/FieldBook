@@ -4,26 +4,264 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
-    <meta name="description" content="Fieldbook — your farm & build command center: fields, livestock, equipment, projects, and live markets." />
+    <meta name="description" content="Fieldbook is a free, phone-first record of your fields, hay, equipment, fencing and projects, built by someone who runs a working cattle and hay operation." />
     <link rel="manifest" href="/manifest.json" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="Fieldbook" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Fieldbook" />
     <meta property="og:title" content="Fieldbook (Beta): farm management for working operations" />
-    <meta property="og:description" content="Map fields, track hay cuttings, equipment, fencing and projects, and check live commodity markets, all from your phone." />
+    <meta property="og:description" content="Map fields, track hay cuttings, equipment, fencing and projects, and check live commodity markets, all from your phone. Free during the beta." />
     <meta property="og:url" content="https://field-book-pink.vercel.app/" />
     <meta property="og:image" content="https://field-book-pink.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Fieldbook (Beta): Farm Management</title>
+    <title>Fieldbook (Beta): Farm Management for Small Cattle and Hay Operations</title>
+    <link rel="stylesheet" href="/src/landing/landing.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <header class="nav">
+      <div class="wrap nav-row">
+        <a class="brand" href="/">
+          <img src="/icon-192.png" alt="" width="30" height="30" />
+          <span>FIELDBOOK</span><span class="beta">BETA</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#story">Story</a>
+          <a href="#compare">Compare</a>
+          <a href="#newsletter">Newsletter</a>
+          <a class="btn btn-dark btn-sm" href="/app/">Open the app</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="wrap">
+          <p class="eyebrow">Free during the beta</p>
+          <h1>Farm records built for the way small operations actually work.</h1>
+          <p class="lede">
+            Fieldbook keeps your fields, hay, equipment, fencing and projects in one place on your phone,
+            so nothing slips between busy weeks. Built by someone who runs a working cattle and hay operation.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-green" href="/app/">Start free</a>
+            <a class="btn btn-outline" href="#newsletter">Get the newsletter</a>
+          </div>
+          <p class="fine">No credit card. Works in your phone's browser. Add it to your home screen like an app.</p>
+        </div>
+      </section>
+
+      <!-- MISSION -->
+      <section class="band">
+        <div class="wrap narrow">
+          <p class="eyebrow">Our mission</p>
+          <h2>Give small and part-time operations a simple, honest record of their land and their work.</h2>
+          <p>
+            Most farm software is built and priced for large operations with an office and a full-time manager.
+            Most small farms run on memory, a pocket notebook and a spreadsheet nobody updates.
+            Fieldbook sits in between: quick enough to use from the truck seat, and focused on the jobs
+            that actually come up on a cattle and hay place.
+          </p>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section">
+        <div class="wrap">
+          <p class="eyebrow">What it does today</p>
+          <h2>Everything on one screen, nothing you don't need.</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>Map your fields</h3>
+              <p>Draw each field on satellite imagery and Fieldbook works out the acreage for you.</p>
+            </article>
+            <article class="card">
+              <h3>Track every hay field</h3>
+              <p>Move each field from growing to ready to cut, and keep a history of every cutting and its date.</p>
+            </article>
+            <article class="card">
+              <h3>Know when hay may be ready</h3>
+              <p>Fieldbook looks at days since the last cutting and the dry days in the forecast, then suggests when a field may be worth checking. It suggests; you decide.</p>
+            </article>
+            <article class="card">
+              <h3>Equipment and fencing</h3>
+              <p>Log service tasks, hours and due dates for your equipment, and plan fence runs by length and material.</p>
+            </article>
+            <article class="card">
+              <h3>Livestock and build projects</h3>
+              <p>Keep a running list of herd tasks and farm build projects, with status and target dates.</p>
+            </article>
+            <article class="card">
+              <h3>Markets, weather and ag news</h3>
+              <p>Check commodity prices, the forecast and farm headlines without leaving the app.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section class="section band" id="story">
+        <div class="wrap narrow">
+          <p class="eyebrow">Why I built it</p>
+          <h2>Built on a working farm, for working farms.</h2>
+          <p>
+            I'm Liam. I serve as an officer in the U.S. Army, and I run a cattle and hay operation on about
+            140 acres in Middle Tennessee. Most of my farm time comes in short windows: evenings, weekends and leave.
+            When time is that tight, the expensive mistakes are the forgotten ones: a hay field cut a week late,
+            a service interval missed, a fence line that never made it back onto the list.
+          </p>
+          <p>
+            Paper notes and spreadsheets don't keep up from the truck seat, and most farm software is built and
+            priced for operations many times my size. So I built the tool I wanted on my own phone.
+          </p>
+          <p>
+            Every feature in Fieldbook gets used on my own place first. If it doesn't save me time out there,
+            it doesn't ship.
+          </p>
+          <p class="sig">Liam, founder of Fieldbook</p>
+        </div>
+      </section>
+
+      <!-- COMPARE -->
+      <section class="section" id="compare">
+        <div class="wrap">
+          <p class="eyebrow">How it compares</p>
+          <h2>Why choose Fieldbook?</h2>
+          <div class="why">
+            <div>
+              <h3>Free while we build it</h3>
+              <p>The established platforms charge monthly, often scaled to herd size. Fieldbook is free during the beta.</p>
+            </div>
+            <div>
+              <h3>Hay comes first</h3>
+              <p>Most tools center on animal records. Fieldbook centers on the land: fields, cuttings and when to cut next, with no special baler hardware.</p>
+            </div>
+            <div>
+              <h3>Built for part-time hours</h3>
+              <p>Short, fast screens made for a few minutes at a time, not an afternoon at a desk.</p>
+            </div>
+          </div>
+
+          <p class="swipe">Swipe the table to compare →</p>
+          <div class="table-scroll">
+            <table class="compare">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th class="us">Fieldbook</th>
+                  <th>Farmbrite</th>
+                  <th>CattleMax</th>
+                  <th>AgriWebb</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Price to start</th>
+                  <td class="us">Free during beta</td>
+                  <td>From $29/month</td>
+                  <td>Priced by herd size</td>
+                  <td>Priced by herd size</td>
+                </tr>
+                <tr>
+                  <th>Built around</th>
+                  <td class="us">Small cattle and hay operations</td>
+                  <td>All farm types, livestock and crops</td>
+                  <td>Cattle herd records</td>
+                  <td>Cattle and sheep grazing</td>
+                </tr>
+                <tr>
+                  <th>Hay field tracking with cutting history</th>
+                  <td class="us">Yes</td>
+                  <td>Within its crop tools</td>
+                  <td>Not listed</td>
+                  <td>Not listed</td>
+                </tr>
+                <tr>
+                  <th>"May be ready to cut" suggestions from the forecast</th>
+                  <td class="us">Yes</td>
+                  <td>Not listed</td>
+                  <td>Not listed</td>
+                  <td>Not listed</td>
+                </tr>
+                <tr>
+                  <th>Field mapping on satellite imagery</th>
+                  <td class="us">Yes</td>
+                  <td>Yes</td>
+                  <td>Pasture maps</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th>Detailed records for each animal</th>
+                  <td class="us">Not yet (on the roadmap)</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                </tr>
+                <tr>
+                  <th>Accounting</th>
+                  <td class="us">No</td>
+                  <td>Yes</td>
+                  <td>Purchases and sales</td>
+                  <td>Production economics</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="fine">
+            Based on each company's public pricing and feature pages, checked December 2026. "Not listed" means we didn't
+            find it on their public pages. Prices and features change,
+            so check their sites for current details. If you need detailed records for every animal today,
+            CattleMax and AgriWebb are built for that, and Fieldbook isn't yet.
+          </p>
+        </div>
+      </section>
+
+      <!-- ROADMAP -->
+      <section class="section band">
+        <div class="wrap narrow">
+          <p class="eyebrow">What's next</p>
+          <h2>On the roadmap</h2>
+          <ul class="roadmap">
+            <li><b>Feed and ration tracking.</b> Link rations to the animals they feed, see feed on hand against your feeding schedule, and size feed needs by weight and age.</li>
+            <li><b>Animal records.</b> Individual animals with weights, treatments and calving.</li>
+            <li><b>Hay inventory.</b> Bales made, fed and sold from each field and cutting.</li>
+            <li><b>Works without signal.</b> Record in the pasture, sync when you're back in range.</li>
+          </ul>
+          <p>Have something you'd rather see first? Use <b>Send feedback</b> in the app menu. It comes straight to me.</p>
+        </div>
+      </section>
+
+      <!-- NEWSLETTER -->
+      <section class="section newsletter" id="newsletter">
+        <div class="wrap narrow">
+          <p class="eyebrow">Newsletter</p>
+          <h2>Follow along as Fieldbook grows.</h2>
+          <p>An occasional, short email: what shipped, what's coming next, and what's working on our own place. No spam, and you can unsubscribe anytime.</p>
+          <form id="nl-form" class="nl-form" novalidate>
+            <label class="sr-only" for="nl-email">Email address</label>
+            <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+            <!-- Leave empty. Bots tend to fill every field. -->
+            <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button class="btn btn-green" type="submit">Subscribe</button>
+          </form>
+          <p id="nl-msg" class="nl-msg" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Fieldbook</span>
+        <span class="footer-links">
+          <a href="/app/">Open the app</a>
+          <a href="/privacy/">Privacy</a>
+        </span>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/landing/landing.js"></script>
   </body>
 </html>

@@ -22,7 +22,7 @@ export default function PrivacyPolicy({ onClose }) {
           <h1 style={P.h1}>Privacy Policy</h1>
           <button type="button" style={P.close} onClick={onClose} aria-label="Close"><X size={20} /></button>
         </div>
-        <p style={P.date}>Last updated December 3, 2026</p>
+        <p style={P.date}>Last updated December 5, 2026</p>
 
         <p>Fieldbook is an independent beta app for farm and build management. This page explains what it stores and what it does with it.</p>
 
@@ -31,6 +31,7 @@ export default function PrivacyPolicy({ onClose }) {
           <li>Your email address and a securely hashed password, to run your account.</li>
           <li>The farm records you enter: fields and boundaries you draw, hay cuttings, equipment, fencing, livestock and project notes.</li>
           <li>Any feedback you send through the app.</li>
+          <li>If you subscribe to the newsletter, your email address, used only to send it.</li>
         </ul>
 
         <h2 style={P.h2}>How it's used</h2>

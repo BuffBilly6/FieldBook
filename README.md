@@ -2,6 +2,13 @@
 
 Mobile-first farm operations app: Vehicles · Fencing · Fields (satellite map) · Livestock · Projects · Markets, plus an Ag News page (header menu) with supply-chain / trade headlines.
 
+Pages:
+- `/` — public landing page (`index.html`, `src/landing/`) with the newsletter signup
+- `/app/` — the app itself (`app/index.html`, `src/App.jsx`)
+- `/privacy/` — privacy policy
+
+Newsletter signups land in the `newsletter_subscribers` table (Supabase → Table Editor). Export it as CSV to import into your email tool.
+
 Backed by Supabase (Postgres + auth + edge functions). All data persists and syncs across devices.
 
 ## Run it

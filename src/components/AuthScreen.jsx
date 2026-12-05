@@ -3,6 +3,9 @@ import { Tractor, Check } from "lucide-react";
 import { supabase } from "../lib/supabase";
 import PrivacyPolicy from "./PrivacyPolicy";
 
+// Email links (confirm, reset) must come back to the app, not the landing page.
+const APP_URL = window.location.origin + "/app/";
+
 const WELCOME = {
   signin: "Welcome back.",
   signup: "Set up your account.",
@@ -28,6 +31,7 @@ export default function AuthScreen({ initialMode = "signin", onPasswordUpdated }
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
   const [showPrivacy, setShowPrivacy] = useState(false);
+  const [newsletter, setNewsletter] = useState(false);
 
   function go(next) {
     setMode(next); setError(null); setNotice(null); setPassword(""); setConfirm("");
@@ -39,7 +43,7 @@ export default function AuthScreen({ initialMode = "signin", onPasswordUpdated }
     try {
       if (mode === "forgot") {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: window.location.origin,
+          redirectTo: APP_URL,
         });
         if (error) throw error;
         // Same message whether or not the account exists, so the form
@@ -52,8 +56,14 @@ export default function AuthScreen({ initialMode = "signin", onPasswordUpdated }
         setNotice("Password updated. Taking you in…");
         setTimeout(() => onPasswordUpdated && onPasswordUpdated(), 1200);
       } else if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({
+          email, password, options: { emailRedirectTo: APP_URL },
+        });
         if (error) throw error;
+        if (newsletter) {
+          // Best effort: a duplicate or failed newsletter signup never blocks account creation.
+          await supabase.from("newsletter_subscribers").insert({ email: email.trim(), source: "signup" });
+        }
         if (!data.session) setNotice("Account created. Check your email for a confirmation link, then sign in.");
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -91,6 +101,7 @@ export default function AuthScreen({ initialMode = "signin", onPasswordUpdated }
     smallLink: { color: "#7dd3fc", fontSize: 12.5, fontWeight: 600, padding: 4 },
     beta: { fontSize: 9, fontWeight: 700, letterSpacing: 1, color: "#86efac", border: "1.5px solid #86efac", borderRadius: 6, padding: "1px 5px", marginLeft: 4, verticalAlign: "middle" },
     legal: { textAlign: "center", marginTop: 14, fontSize: 11.5, color: "#7e93aa" },
+    check: { display: "flex", gap: 9, alignItems: "flex-start", fontSize: 12.5, color: "#9fb2c8", lineHeight: 1.45, margin: "-2px 0 12px", cursor: "pointer" },
     hint: { fontSize: 12.5, color: "#9fb2c8", lineHeight: 1.5, margin: "-4px 0 10px" },
   };
 
@@ -134,6 +145,13 @@ export default function AuthScreen({ initialMode = "signin", onPasswordUpdated }
             <input style={A.input} type="password" required minLength={8}
               autoComplete={mode === "signin" ? "current-password" : "new-password"}
               value={password} onChange={(e) => setPassword(e.target.value)} placeholder="8+ characters" />
+          </label>
+        )}
+
+        {mode === "signup" && (
+          <label style={A.check}>
+            <input type="checkbox" checked={newsletter} onChange={(e) => setNewsletter(e.target.checked)} />
+            <span>Send me the Fieldbook newsletter: new features and what's coming next. Unsubscribe anytime.</span>
           </label>
         )}
 
